@@ -1,0 +1,139 @@
+.app {
+  max-width: 720px;
+  margin: 50px auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #f9fafb;
+  border-radius: 16px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.feedback-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.feedback-form input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+  background: white;
+}
+
+.feedback-form input:focus {
+  border-color: #6366f1;
+}
+
+.feedback-form button {
+  padding: 12px 18px;
+  border: none;
+  background: #6366f1;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.feedback-form button:hover {
+  background: #4f46e5;
+}
+
+.feedback-form button:disabled {
+  background: #c7c7c7;
+  cursor: not-allowed;
+}
+
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.feedback-card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: 0.2s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-2px);
+}
+
+.feedback-card p {
+  margin-bottom: 12px;
+  color: #111827;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.feedback-card input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: #f9fafb;
+  transition: 0.2s;
+}
+
+.feedback-card input:focus {
+  border-color: #6366f1;
+  background: white;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.edit-btn {
+  background: #22c55e;
+  color: white;
+}
+
+.edit-btn:hover {
+  background: #16a34a;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.empty-message {
+  text-align: center;
+  color: #9ca3af;
+  margin-top: 25px;
+  font-size: 15px;
+}
