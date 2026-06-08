@@ -1,19 +1,20 @@
-
-
-const MenteeCard = ({ mentee }) => {
+const MenteeCard = ({ mentee, handleSelect }) => {
   return (
     <li
       className={`flex items-center justify-between px-4 py-3 rounded-[10px] border list-none cursor-pointer transition-colors duration-150 border-gray-200 hover:bg-gray-50`}
+      onClick={() => handleSelect(mentee.id)}
     >
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-full bg-violet-100 text-violet-900 flex items-center justify-center text-sm font-medium shrink-0">{mentee.initials}</div>
+        <div className="w-9 h-9 rounded-full bg-violet-100 text-violet-900 flex items-center justify-center text-sm font-medium shrink-0">
+          {mentee.initials}
+        </div>
         <div>
           <p className="text-sm font-medium text-gray-900 m-0">{mentee.name}</p>
           <p className="text-xs text-gray-500 m-0">{mentee.track}</p>
         </div>
       </div>
       <div className="text-sm font-medium px-2.5 py-1 rounded-full bg-green-100 text-green-800">
-        {mentee.score ?? '—'}
+        {mentee.score ?? "—"}
       </div>
     </li>
   );

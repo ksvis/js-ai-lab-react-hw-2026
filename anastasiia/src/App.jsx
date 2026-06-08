@@ -2,22 +2,29 @@ import { useState } from "react";
 import MenteesList from "./components/MenteesList";
 import SearchBar from "./components/SearchBar";
 import { MENTEES } from "./data";
+import FeedbackPanel from "./components/FeedbackPanel";
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedId, setSelectedId] = useState(null)
+  const selectedMentee = MENTEES.find(m => m.id === selectedId) ?? null;
+  const filteredMentees = MENTEES.filter((mentee) =>
+    mentee.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
+  );
+  const withScore = MENTEES.filter((m) => m.score !== null);
+  const avgScore = (
+    withScore.reduce((sum, m) => sum + m.score, 0) / withScore.length
+  ).toFixed(1);
+
+  function handleSelect(id) {
+  setSelectedId(prev => prev === id ? null : id);
+}
 
   function onChangeSearchTerm(e) {
     setSearchTerm(e.target.value);
   }
 
-  const filteredMentees = MENTEES.filter((mentee) =>
-    mentee.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
-  );
-
-  const withScore = MENTEES.filter((m) => m.score !== null);
-  const avgScore = (
-    withScore.reduce((sum, m) => sum + m.score, 0) / withScore.length
-  ).toFixed(1);
+  
 
   return (
     <div className="min-h-screen bg-[#ffe4c457] font-sans">
@@ -43,7 +50,8 @@ function App() {
           </div>
         </section>
 
-        <MenteesList mentees={filteredMentees} />
+        <MenteesList mentees={filteredMentees} handleSelect={handleSelect}/>
+        {selectedMentee && <FeedbackPanel mentee={selectedMentee}/>}
       </main>
     </div>
   );
