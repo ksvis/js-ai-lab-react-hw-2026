@@ -1,5 +1,5 @@
 const SearchBar = ({ searchTerm, onChangeSearchTerm }) => {
-  
+  console.log('SearchBar rendered');
   return (
     <div className="flex gap-2">
       <input

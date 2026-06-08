@@ -1,4 +1,6 @@
-const FeedbackPanel = ({ mentee }) => {
+import { memo } from 'react';
+const FeedbackPanel = memo(({ mentee }) => {
+  console.log('FeedbackPanel rendered:', mentee.name);
   return (
     <div className="border border-gray-200 rounded-xl p-5 bg-white mt-2 animate-slideDown mb-8 shadow-md">
 
@@ -20,6 +22,6 @@ const FeedbackPanel = ({ mentee }) => {
 
     </div>
   );
-};
+});
 
 export default FeedbackPanel;

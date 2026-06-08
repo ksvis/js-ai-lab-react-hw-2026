@@ -1,7 +1,11 @@
-const MenteeCard = ({ mentee, handleSelect }) => {
+import { memo } from 'react';
+
+const MenteeCard = memo(({ mentee, handleSelect, isSelected }) => {
+  console.log('MenteeCard rendered:', mentee.name);
   return (
     <li
-      className={`flex items-center justify-between px-4 py-3 rounded-[10px] border list-none cursor-pointer transition-colors duration-150 border-gray-200 hover:bg-gray-50`}
+      className={`flex items-center justify-between px-4 py-3 rounded-[10px] border list-none cursor-pointer transition-colors duration-150
+        ${isSelected ? 'bg-blue-50 border-blue-200' : 'border-gray-200 hover:bg-gray-50'}`}
       onClick={() => handleSelect(mentee.id)}
     >
       <div className="flex items-center gap-3">
@@ -18,6 +22,6 @@ const MenteeCard = ({ mentee, handleSelect }) => {
       </div>
     </li>
   );
-};
+});
 
 export default MenteeCard;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback, useMemo } from "react";
 import MenteesList from "./components/MenteesList";
 import SearchBar from "./components/SearchBar";
 import { MENTEES } from "./data";
@@ -6,28 +6,30 @@ import FeedbackPanel from "./components/FeedbackPanel";
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedId, setSelectedId] = useState(null)
-  const selectedMentee = MENTEES.find(m => m.id === selectedId) ?? null;
-  const filteredMentees = MENTEES.filter((mentee) =>
-    mentee.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
+  const [selectedId, setSelectedId] = useState(null);
+  const selectedMentee = MENTEES.find((m) => m.id === selectedId) ?? null;
+  const filteredMentees = useMemo(
+    () =>
+      MENTEES.filter((mentee) =>
+        mentee.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
+      ),
+    [searchTerm],
   );
   const withScore = MENTEES.filter((m) => m.score !== null);
   const avgScore = (
     withScore.reduce((sum, m) => sum + m.score, 0) / withScore.length
   ).toFixed(1);
 
-  function handleSelect(id) {
-  setSelectedId(prev => prev === id ? null : id);
-}
+  const handleSelect = useCallback((id) => {
+    setSelectedId((prev) => (prev === id ? null : id));
+  }, []);
 
   function onChangeSearchTerm(e) {
     setSearchTerm(e.target.value);
   }
 
-  
-
   return (
-    <div className="min-h-screen bg-[#ffe4c457] font-sans">
+    <div className="min-h-screen bg-[#ffe4c420] font-sans">
       <header className="max-w-[70%] mx-auto pt-12">
         <h1 className="text-xl font-medium">Mentor dashboard</h1>
         <p className="text-sm text-gray-500 mt-1">{MENTEES.length} mentees</p>
@@ -50,8 +52,8 @@ function App() {
           </div>
         </section>
 
-        <MenteesList mentees={filteredMentees} handleSelect={handleSelect}/>
-        {selectedMentee && <FeedbackPanel mentee={selectedMentee}/>}
+        <MenteesList mentees={filteredMentees} handleSelect={handleSelect} selectedId={selectedId}/>
+        {selectedMentee && <FeedbackPanel mentee={selectedMentee} />}
       </main>
     </div>
   );
