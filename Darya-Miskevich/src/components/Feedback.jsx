@@ -9,8 +9,8 @@ export const Feedback = ({ item, onEdit, onDelete }) => {
   return isEditing ? (
     <FeedbackEdit
       item={item}
-      onSave={(newText) => {
-        onEdit(item.id, newText);
+      onSave={(newText, newAuthor) => {
+        onEdit(item.id, newText, newAuthor);
         setIsEditing(false);
       }}
       onCancel={() => setIsEditing(false)}

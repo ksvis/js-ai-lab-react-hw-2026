@@ -10,7 +10,9 @@ const feedbackReducer = (state, action) => {
 
     case 'EDIT_FEEDBACK':
       return state.map((el) =>
-        el.id === action.payload.id ? { ...el, text: action.payload.text } : el,
+        el.id === action.payload.id
+          ? { ...el, text: action.payload.text, author: action.payload.author }
+          : el,
       );
 
     case 'DELETE_FEEDBACK':
@@ -28,8 +30,8 @@ export const useFeedbackManager = () => {
     dispatch({ type: 'ADD_FEEDBACK', payload: { text, author } });
   };
 
-  const editFeedback = (id, text) => {
-    dispatch({ type: 'EDIT_FEEDBACK', payload: { id, text } });
+  const editFeedback = (id, text, author) => {
+    dispatch({ type: 'EDIT_FEEDBACK', payload: { id, text, author } });
   };
 
   const deleteFeedback = (id) => {

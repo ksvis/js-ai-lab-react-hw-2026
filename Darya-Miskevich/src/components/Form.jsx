@@ -8,7 +8,7 @@ export const Form = ({ onAdd }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!text.trim()) {
+    if (!text.trim() || !author.trim()) {
       setError(true);
       return;
     }
