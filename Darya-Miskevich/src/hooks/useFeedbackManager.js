@@ -14,7 +14,7 @@ const feedbackReducer = (state, action) => {
       );
 
     case 'DELETE_FEEDBACK':
-      return state.filter((el) => el.id !== action.payload);
+      return state.filter((el) => el.id !== action.payload.id);
 
     default:
       return state;
@@ -33,7 +33,7 @@ export const useFeedbackManager = () => {
   };
 
   const deleteFeedback = (id) => {
-    dispatch({ type: 'DELETE_FEEDBACK', payload: id });
+    dispatch({ type: 'DELETE_FEEDBACK', payload: { id } });
   };
 
   return { feedbacks: state, addFeedback, editFeedback, deleteFeedback };
